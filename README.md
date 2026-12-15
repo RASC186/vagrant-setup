@@ -1,2 +1,150 @@
-# vagrant-setup
-A Vagrant installer for debian-based linux distributions. 
+# Vagrant Setup
+
+A Vagrant installer for debian-based linux distributions with Vagrantfile examples. 
+
+## Prerequisites
+
+In order to use Vagrant, the host machine must have virtualization technology to be capable of running hardware accelerated KVMs. To confirm the compatibility of your system, install cpu-checker
+
+```
+sudo apt install cpu-checker
+```
+
+and run
+
+```
+sudo kvm-ok
+```
+
+## Instructions
+
+To install Vagrant and its dependencies, use the script: 
+
+```
+./install
+```
+
+## Vagrant Boxes
+
+Similar to a container image, a Vagrant box is a base image used to spin up reproducible virtual environments. The list of available boxes and their compatible VM providers can be found in the [Vagrant Public Registry](https://portal.cloud.hashicorp.com/vagrant/discover).
+
+Downloaded boxes are stored in ~/.vagrant.d/boxes, and are managed using the following commands [1]:
+
+1) Adds a box to your local box repository
+```
+# Replace <box_name> by the correct box name (e.g., ubuntu/trusty64)
+vagrant box add <box_name>
+```
+
+2) Lists all boxes in your local box repository
+```
+vagrant box list
+```
+
+3) Checks if any boxes in your local box repository are outdated
+```
+vagrant box outdated
+```
+
+4) Updates a box to a new version
+```
+# Replace <box_name> by the correct box name (e.g., ubuntu/trusty64)
+vagrant box update <box_name>
+```
+
+5) Removes outdated boxes
+```
+vagrant box update prune
+```
+
+6) Removes a box from your local box repository
+```
+# Replace <box_name> by the correct box name (e.g., ubuntu/trusty64)
+vagrant box remove <box_name>
+```
+
+## Vagrantfiles
+
+The primary function of the Vagrantfile is to describe the type of machine required for a project, and how to configure and provision these machines. Vagrant commands for VM lifecycle management include [1]: 
+
+1) Initialize a new Vagrant environment and by creating a Vagrantfile: 
+```
+vagrant init
+```
+
+2) Create and configure the guest machine as specified by the Vagrantfile:
+```
+vagrant up
+```
+
+3) Stops the guest machine:
+```
+vagrant halt
+```
+
+4) Suspends the guest machine:
+```
+vagrant suspend
+```
+
+5) Resumes a suspended guest machine:
+```
+vagrant resume
+```
+
+6) Reloads the guest machine by restarting it:
+```
+vagrant reload
+```
+
+7) Stops and deletes all traces of the guest machine:
+```
+vagrant destroy
+```
+
+8) Shows the status of the current Vagrant environment: 
+```
+vagrant status
+```
+
+### Note about using libvirt as VM Provider
+
+To manage VMs using libvirt, you must previously have the *libvirtd* service started,
+
+```
+sudo systemctl start libvirtd
+```
+
+After this, you can manage the VMs' lifecycle as indicated above. 
+
+Finally, once VMs become no longer needed and are destroyed, stop the *libvirtd* service:
+
+```
+sudo systemctl stop libvirtd
+```
+
+## Connecting to a VM
+
+To enter a guest machine, run:
+
+```
+vagrant ssh
+```
+
+## Troubleshooting
+
+Some quick troubleshoots for typical errors while using Vagrant are presented bellow [2]: 
+
+*VT-x is being used by another hypervisor* or *VERR_VMX_IN_VMX_ROOT_MODE*: the KVM kernel modules are loaded and hold the CPU virtualization extensions. Unload them with sudo modprobe -r kvm_intel kvm (or kvm_amd kvm on AMD), then run vagrant up again. Stop any running KVM or libvirt VMs first.
+
+*The vboxdrv kernel module is not loaded*: with Secure Boot enabled, the unsigned DKMS module is rejected. Run sudo dpkg-reconfigure virtualbox-dkms, set a MOK password when prompted, reboot and enroll the key in the blue MOK Manager screen.
+
+*The IP address configured for the host-only network is not within the allowed ranges*: use an address in 192.168.56.0/21, or list additional ranges in /etc/vbox/networks.conf.
+
+*Port collision on 8080*: another process or VM already uses the host port. Change host: in the Vagrantfile or add auto_correct: true to the forwarded_port line.
+
+## References
+
+[1] Automation Step by Step, 2 | Getting started with Vagrant Setup for beginners, available at https://www.youtube.com/watch?v=7DLfOGt8YvA&list=PLhW3qG5bs-L9S272lwi9encQOL9nMOnRa&index=2 (accessed in 14/12/2026). 
+
+[2] CubePath, How to Use Vagrant with VirtualBox on Ubuntu 24.04, available at https://cubepath.com/docs/automation-and-iac/vagrant-for-development-environments (accessed in 14/12/2026).
