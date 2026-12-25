@@ -1,0 +1,23 @@
+# Example 3: Creates a CentOS 7 VM with 1x CPU Core and 1GB RAM. This VM will,
+# on the first "vagrant up", create an webserver that retrives a "Hello,
+# World!" message at port 8080 (forwarded from the guest machine port 80).
+
+# This code example was adapted from the lecture by Raghav Pal available at:
+# https://www.youtube.com/watch?v=Q6qL2tU1d-8&list=PLhW3qG5bs-L9S272lwi9encQOL9nMOnRa&index=5
+ 
+Vagrant.configure("2") do |config|
+  config.vm.box = "centos/7"
+  config.vm.provider "virtualbox" do |vb|
+    vb.cpus = 1
+    vb.memory = "1024"
+  end
+  config.vm.network "forwarded_port", guest 80, host 8080
+  config.vm.provision "shell", inline: <<-SHELL
+    sudo yum update -y
+    sudo yum install -y httpd
+    sudo systemctl start httpd
+    sudo systemctl enable httpd
+    sudo echo "<html><body><h1>Hello, World!</html></body></h1>" > /var/html/index.html
+    sudo systemctl restart httpd
+  SHELL
+end

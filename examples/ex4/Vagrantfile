@@ -1,0 +1,16 @@
+# Example 4: Creates a Ubuntu 22 VM with 1x CPU Core and 1GB RAM. This VM will
+# write on the first "vagrant up" a file called "hello.txt" with the string
+# "Hello, World!" in the shared folder "~/workspace/".   
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.provider "virtualbox" do |vb|
+    vb.cpus = 1
+    vb.memory = "1024"
+  end
+  config.vm.provision "shell", inline: <<-SHELL 
+    mkdir ~/workspace
+    echo "Hello, World!" > ~/workspace/hello.txt
+  SHELL
+  config.vm.synched_folder ".", "~/workspace"
+end

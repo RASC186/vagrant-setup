@@ -1,0 +1,11 @@
+# Example 2: Creates a Ubuntu 22 VM with 1x CPU Core and 1GB RAM. This VM will
+# run the "provision.sh" script on the first "vagrant up".   
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.vm.provider "virtualbox" do |vb|
+     vb.cpus = 1
+     vb.memory = "1024"
+  end
+  config.vm.provision "shell", path "provision.sh" 
+end
