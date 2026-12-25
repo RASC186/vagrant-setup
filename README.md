@@ -168,7 +168,7 @@ Note: The shared folders must be created in advance both in the host machine and
 
 ## Troubleshooting
 
-Some quick troubleshoots for typical errors while using Vagrant are presented bellow [3]: 
+Some quick troubleshoots for typical errors while using Vagrant are presented bellow [4]: 
 
 *VT-x is being used by another hypervisor* or *VERR_VMX_IN_VMX_ROOT_MODE*: the KVM kernel modules are loaded and hold the CPU virtualization extensions. Unload them with sudo modprobe -r kvm_intel kvm (or kvm_amd kvm on AMD), then run vagrant up again. Stop any running KVM or libvirt VMs first.
 
