@@ -123,13 +123,15 @@ Finally, once VMs become no longer needed and are destroyed, stop the *libvirtd*
 sudo systemctl stop libvirtd
 ```
 
-## Connecting to a VM
+## Connecting to a VM via SSH
 
-To enter a guest machine, run:
+To enter a guest machine using SSH, do:
 
 ```
 vagrant ssh
 ```
+
+By default, the guest machine will run SSH on port 22. However, if Vagrant detects a forwarded port to port 22 (e.g., port 4567), and there is no other way to talk to the guest, Vagrant will attempt to use this port. 
 
 ## Troubleshooting
 
