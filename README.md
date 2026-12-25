@@ -133,6 +133,27 @@ vagrant ssh
 
 By default, the guest machine will run SSH on port 22. However, if Vagrant detects a forwarded port to port 22 (e.g., port 4567), and there is no other way to talk to the guest, Vagrant will attempt to use this port. 
 
+## Port Forwarding
+
+To make applications from the guest machine accessible from the host machine, port forwarding is used. It is possible to map a port from the host machine to a port from the guest machine adding the following instruction to the Vagrantfile:
+
+```
+# Replace <guest_port_number> by the guest port number (e.g., 80), 
+# and <host_port_number> by the host port number (e.g., 8080). 
+config.vm.network "forwarded_port", guest <guest_port_number>, host <host_port_number>
+```
+
+If the host port is busy, using the autocorrection option enables Vagrant to choose any port in the range between ports 2200 and 2250, or in a settled custom range [2]:
+
+```
+# Replace <guest_port_number> by the guest port number (e.g., 80), 
+# <host_port_number> by the host port number (e.g., 8080). 
+# <port_lower_limit> by the lower end limit port number (e.g., 2000).  
+# <port_higher_limit> by the higher end limit port number (e.g., 5000).  
+config.vm.network "forwarded_port", guest <guest_port_number>, host <host_port_number>, auto_correct: true
+config.vm.usable_port_range = (<port_lower_limit>..<port_higher_limit>)
+```
+
 ## Troubleshooting
 
 Some quick troubleshoots for typical errors while using Vagrant are presented bellow [2]: 
