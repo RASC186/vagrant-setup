@@ -154,6 +154,18 @@ config.vm.network "forwarded_port", guest <guest_port_number>, host <host_port_n
 config.vm.usable_port_range = (<port_lower_limit>..<port_higher_limit>)
 ```
 
+## Folder Synchronization
+
+By default, the folder with the Vagrantfile in the host machine is automatically shared with the guest machine it describes (these shared files can be found in */vagrant* on the guest machine). However, Vagrant also allows folder synchronization using custom paths. For that, add the following line to the Vagrantfile [3]:
+
+```
+# Replace <host_folder_path> by the path in the host machine to the folder to be shared.
+# Replace <guest_folder_path> by the path in the guest machine to the folder to be shared.
+config.vm.synched_folder "<host_folder_path>", "<guest_folder_path>"
+```
+
+Note: The shared folders must be created in advance both in the host machine and the guest machine.
+
 ## Troubleshooting
 
 Some quick troubleshoots for typical errors while using Vagrant are presented bellow [3]: 
