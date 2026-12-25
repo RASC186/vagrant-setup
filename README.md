@@ -156,7 +156,7 @@ config.vm.usable_port_range = (<port_lower_limit>..<port_higher_limit>)
 
 ## Troubleshooting
 
-Some quick troubleshoots for typical errors while using Vagrant are presented bellow [2]: 
+Some quick troubleshoots for typical errors while using Vagrant are presented bellow [3]: 
 
 *VT-x is being used by another hypervisor* or *VERR_VMX_IN_VMX_ROOT_MODE*: the KVM kernel modules are loaded and hold the CPU virtualization extensions. Unload them with sudo modprobe -r kvm_intel kvm (or kvm_amd kvm on AMD), then run vagrant up again. Stop any running KVM or libvirt VMs first.
 
@@ -170,4 +170,8 @@ Some quick troubleshoots for typical errors while using Vagrant are presented be
 
 [1] Automation Step by Step, 2 | Getting started with Vagrant Setup for beginners, available at https://www.youtube.com/watch?v=7DLfOGt8YvA&list=PLhW3qG5bs-L9S272lwi9encQOL9nMOnRa&index=2 (accessed in 14/12/2026). 
 
-[2] CubePath, How to Use Vagrant with VirtualBox on Ubuntu 24.04, available at https://cubepath.com/docs/automation-and-iac/vagrant-for-development-environments (accessed in 14/12/2026).
+[2] Automation Step by Step, 5 | Access Virtual Machine from Host Machine using Vagrant Port Forwarding, available at https://www.youtube.com/watch?v=Q6qL2tU1d-8&list=PLhW3qG5bs-L9S272lwi9encQOL9nMOnRa&index=5 (accessed in 23/12/2026). 
+
+[3] Automation Step by Step, 6 | Step-by-Step Guide to Share folder between HOST and GUEST VM in Vagrant, available at https://www.youtube.com/watch?v=qKyqv4G64Yc&list=PLhW3qG5bs-L9S272lwi9encQOL9nMOnRa&index=6 (accessed in 23/12/2026). 
+
+[4] CubePath, How to Use Vagrant with VirtualBox on Ubuntu 24.04, available at https://cubepath.com/docs/automation-and-iac/vagrant-for-development-environments (accessed in 14/12/2026).
